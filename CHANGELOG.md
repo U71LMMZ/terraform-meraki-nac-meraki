@@ -1,3 +1,9 @@
+## Unreleased
+
+New Features:
+
+- Add `stack_names` to `networks.switch.routing_multicast.overrides[]`: names of stacks defined in `networks.switch_stacks` are resolved to their stack IDs and combined with literal `stacks`. Unknown names and duplicate stack targets fail with a precondition error.
+
 
 ## 0.12.0
 
