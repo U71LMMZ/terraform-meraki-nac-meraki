@@ -11,12 +11,19 @@ variable "yaml_files" {
 }
 
 variable "model" {
-  description = "As an alternative to YAML files, a native Terraform data structure can be provided as well."
-  type        = map(any)
+  description = "As an alternative to YAML files, provide the model as a Terraform map or object."
+  type        = any
   default     = {}
 
   validation {
-    condition     = length(var.yaml_directories) != 0 || length(var.yaml_files) != 0 || length(keys(var.model)) != 0
+    condition     = can(keys(var.model))
+    error_message = "`model` must be a Terraform map or object."
+  }
+
+  validation {
+    condition = can(keys(var.model)) ? (
+      length(var.yaml_directories) != 0 || length(var.yaml_files) != 0 || length(keys(var.model)) != 0
+    ) : true
     error_message = "Either `yaml_directories`,`yaml_files` or a non-empty `model` value must be provided."
   }
 }

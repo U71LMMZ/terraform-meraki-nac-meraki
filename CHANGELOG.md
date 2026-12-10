@@ -1,3 +1,8 @@
+## 0.13.0-lbn.2
+
+- Accept model objects containing both `meraki` and `defaults` without
+  coercing unlike top-level values to a common map element type.
+
 ## 0.13.0-lbn.1
 
 - Add `stack_names` to switch multicast overrides. Names reference managed
